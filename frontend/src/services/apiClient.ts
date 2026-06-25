@@ -39,8 +39,14 @@ export async function requestJson<T>(
     headers.set("Authorization", `Bearer ${token}`);
   }
 
+  // if (options.body && !(options.body instanceof FormData)) {
+  //   headers.set("Content-Type", "application/json");
+  // }
+
   if (options.body && !(options.body instanceof FormData)) {
-    headers.set("Content-Type", "application/json");
+    if (!(options.body instanceof URLSearchParams)) {
+      headers.set("Content-Type", "application/json");
+    }
   }
 
   const response = await fetch(`${getApiBaseUrl()}${path}`, {

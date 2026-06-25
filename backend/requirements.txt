@@ -1,0 +1,15 @@
+alembic
+fastapi
+httpx
+passlib[bcrypt]
+pydantic[email]
+python-jose[cryptography]
+python-multipart
+psycopg[binary]
+sqlalchemy
+starlette
+uvicorn[standard]
+python-dotenv
+
+# Test dependencies used by backend/tests
+pytest
