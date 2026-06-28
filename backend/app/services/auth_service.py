@@ -1,5 +1,7 @@
+import bcrypt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
+import passlib
 from sqlalchemy.orm import Session
 
 from jose import JWTError
@@ -35,6 +37,15 @@ def login_user(db: Session, *, email: str, password: str) -> TokenResponse:
     """Authenticate credentials and return a JWT bearer token."""
     normalized_email = email.strip().lower()
     user = UserRepository.get_by_email(db, email=normalized_email)
+
+    print("bcrypt:", bcrypt.__version__)
+    print("passlib:", passlib.__version__)
+    print("Email:", normalized_email)
+
+    if user is not None:
+        print("Password:", repr(password))
+        print("Password length:", len(password))
+        print("Hash:", user.hashed_password)
 
     if user is None or not verify_password(password, user.hashed_password):
         raise ValueError("Invalid email or password")
