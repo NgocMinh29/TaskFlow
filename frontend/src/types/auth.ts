@@ -11,6 +11,12 @@ export type LoginRequest = {
   password: string;
 };
 
+export type RegisterRequest = {
+  full_name: string;
+  email: string;
+  password: string;
+};
+
 export type LoginResponse = {
   access_token: string;
   token_type: string;

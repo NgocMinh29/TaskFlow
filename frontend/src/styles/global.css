@@ -156,6 +156,16 @@ textarea {
   margin: 0;
 }
 
+.auth-switch {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.auth-switch a {
+  color: #111827;
+  font-weight: 600;
+}
+
 .error-text {
   margin: 0;
   color: #b91c1c;

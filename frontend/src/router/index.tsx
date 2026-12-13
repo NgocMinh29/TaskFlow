@@ -4,6 +4,7 @@ import { ProtectedLayout } from "../layouts/ProtectedLayout";
 import { PublicLayout } from "../layouts/PublicLayout";
 import { DashboardPage } from "../pages/DashboardPage";
 import { LoginPage } from "../pages/LoginPage";
+import { RegisterPage } from "../pages/RegisterPage";
 import { getStoredToken } from "../services/apiClient";
 
 function HomeRedirect(): JSX.Element {
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
       {
         path: "/login",
         element: <LoginPage />,
+      },
+      {
+        path: "/register",
+        element: <RegisterPage />,
       },
     ],
   },

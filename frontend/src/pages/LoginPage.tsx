@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../hooks/useAuth";
 
@@ -55,6 +55,10 @@ export function LoginPage(): JSX.Element {
             {isSubmitting ? "Logging in..." : "Login"}
           </button>
         </form>
+
+        <p className="muted auth-switch">
+          Don&apos;t have an account? <Link to="/register">Register</Link>
+        </p>
       </section>
     </main>
   );
