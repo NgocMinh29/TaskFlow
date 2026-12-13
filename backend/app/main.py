@@ -11,18 +11,24 @@ from app.models.task import Task
 from app.models.user import User
 
 
+import os
+
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Task Manager API")
 
+# Allowed frontend origins come from CORS_ORIGINS (comma-separated).
+# Falls back to the local Vite dev server so the app works out of the box.
+DEFAULT_CORS_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://task-flow-steel-omega.vercel.app",
-        "https://task-flow-edx84pe0i-ngocminh29s-projects.vercel.app"
-    ],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

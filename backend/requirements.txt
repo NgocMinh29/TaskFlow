@@ -12,5 +12,3 @@ starlette
 uvicorn[standard]
 python-dotenv
 
-# Test dependencies used by backend/tests
-pytest

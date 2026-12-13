@@ -25,7 +25,7 @@ def create_task(
 
 @router.get("", response_model=TaskListResponse)
 def list_tasks(
-    status: TaskStatus | None = Query(default=None),
+    status_filter: TaskStatus | None = Query(default=None, alias="status"),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     sort_by: str = Query(default="created_at", pattern="^(created_at|updated_at)$"),
@@ -36,7 +36,7 @@ def list_tasks(
     return TaskService.get_user_tasks(
         db,
         current_user,
-        status=status,
+        status=status_filter,
         sort_by=sort_by,
         sort_order=sort_order,
         page=page,

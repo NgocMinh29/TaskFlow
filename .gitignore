@@ -21,3 +21,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .DS_Store
+# Frontend build output and TypeScript artifacts
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
